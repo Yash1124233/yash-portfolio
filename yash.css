@@ -1138,6 +1138,35 @@ footer {
     border-radius: 999px;
 }
 
+.case-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.case-stats div {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+}
+
+.case-stats b {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.case-stats span {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
 .case-flow {
     display: grid;
     grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
@@ -1358,9 +1387,14 @@ footer {
         justify-self: center;
     }
 
-    .case-grid {
+    .case-grid,
+    .case-stats {
         grid-template-columns: 1fr;
         gap: 1.25rem;
+    }
+
+    .case-stats {
+        gap: 0.6rem;
     }
 
     .flow {
