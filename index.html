@@ -20,6 +20,7 @@
         <div class="logo" aria-label="Yash Nandasana"><span class="l-init">Y</span><span class="l-grow">ash&nbsp;</span><span class="l-init">N</span><span class="l-grow">andasana</span></div>
         <div class="nav-links">
           <a href="#home">Home</a>
+          <a href="#ai">AI</a>
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
@@ -38,6 +39,10 @@
             Yash<br />
             <span class="gradient-text">Nandasana</span>
           </h1>
+          <p class="typing" aria-label="Project Manager, Business Analyst, AI Automation Builder">
+            <span class="typing-prompt">›</span>
+            <span id="typed">Project Manager</span><span class="caret"></span>
+          </p>
           <p class="hero-description">
              Driving successful <strong class="gradient-text">project outcomes</strong>  through stakeholder management, requirement analysis, process optimization, and seamless coordination between clients and development teams.
           </p>
@@ -81,6 +86,11 @@
               >⚙</a
             >
           </div>
+
+          <div class="ai-strip">
+            <span class="ai-strip-label">AI stack</span>
+            <span>n8n</span><span>Make</span><span>Zapier</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>AI Agents</span><span>APIs</span>
+          </div>
         </div>
 
         <div class="hero-image">
@@ -89,6 +99,71 @@
             <div class="photo-frame">
               <img src="yash.jpeg" alt="Yash Nandasana" class="photo-img" />
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai" class="ai-section">
+      <div class="ai-panel">
+        <div class="ai-head">
+          <div class="section-badge ai-badge">🤖 AI &amp; Automation</div>
+          <h2>A Project Manager who <span class="ai-grad">builds with AI</span></h2>
+          <p class="ai-intro">
+            I don't just manage delivery, I automate it. I design AI workflows and agents that take routine PM and BA work off the team's plate, so projects move faster with less manual effort.
+          </p>
+        </div>
+
+        <div class="flow-wrap">
+          <div class="flow-status"><span class="live-dot"></span><span id="flow-name">Meeting notes → SRS draft</span></div>
+          <div class="flow" id="flow">
+            <div class="flow-node" data-i="0">
+              <span class="fn-icon">⚡</span>
+              <span class="fn-k">Trigger</span>
+              <b class="fn-v">Client meeting notes</b>
+            </div>
+            <div class="flow-link"><i></i></div>
+            <div class="flow-node" data-i="1">
+              <span class="fn-icon">🔗</span>
+              <span class="fn-k">Automate</span>
+              <b class="fn-v">n8n</b>
+            </div>
+            <div class="flow-link"><i></i></div>
+            <div class="flow-node" data-i="2">
+              <span class="fn-icon">🧠</span>
+              <span class="fn-k">AI</span>
+              <b class="fn-v">Claude</b>
+            </div>
+            <div class="flow-link"><i></i></div>
+            <div class="flow-node" data-i="3">
+              <span class="fn-icon">✅</span>
+              <span class="fn-k">Output</span>
+              <b class="fn-v">SRS draft + user stories</b>
+            </div>
+          </div>
+          <p class="flow-note">Example workflows I design</p>
+        </div>
+
+        <div class="ai-grid">
+          <div class="ai-card">
+            <h3>Workflow Automation</h3>
+            <p>End-to-end automations connecting apps, forms, email and project tools.</p>
+            <div class="ai-tags"><span>n8n</span><span>Make</span><span>Zapier</span></div>
+          </div>
+          <div class="ai-card">
+            <h3>LLM Tools</h3>
+            <p>Structured prompting and AI assistants for research, writing and analysis.</p>
+            <div class="ai-tags"><span>ChatGPT</span><span>Claude</span><span>Gemini</span></div>
+          </div>
+          <div class="ai-card">
+            <h3>AI Agents &amp; APIs</h3>
+            <p>Building AI agents and integrating AI models into workflows through APIs.</p>
+            <div class="ai-tags"><span>AI Agents</span><span>APIs</span><span>Integrations</span></div>
+          </div>
+          <div class="ai-card">
+            <h3>AI for PM &amp; BA</h3>
+            <p>Using AI to speed up the documents and updates every project needs.</p>
+            <div class="ai-tags"><span>SRS</span><span>User Stories</span><span>Meeting Notes</span><span>Jira</span><span>Reports</span></div>
           </div>
         </div>
       </div>
@@ -579,6 +654,68 @@
       window.addEventListener("resize", measure);
       document.fonts ? document.fonts.ready.then(measure) : measure();
       measure();
+
+      // Typing roles in hero
+      {
+        const roles = ["Project Manager", "Business Analyst", "AI Automation Builder"];
+        const el = document.getElementById("typed");
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let r = 0, c = roles[0].length, del = true;
+        const tick = () => {
+          const word = roles[r];
+          if (del) {
+            c--;
+            if (c <= 0) { del = false; r = (r + 1) % roles.length; }
+          } else {
+            c++;
+            if (c >= roles[r].length) { del = true; el.textContent = roles[r]; return setTimeout(tick, 1800); }
+          }
+          el.textContent = roles[r].slice(0, Math.max(c, 0));
+          setTimeout(tick, del ? 40 : 75);
+        };
+        if (!reduce) setTimeout(tick, 1800);
+      }
+
+      // Live AI workflow animation
+      {
+        const flows = [
+          { name: "Meeting notes → SRS draft", v: ["Client meeting notes", "n8n", "Claude", "SRS draft + user stories"] },
+          { name: "New request → Jira tickets", v: ["New client request", "Zapier", "ChatGPT", "Prioritised Jira tickets"] },
+          { name: "Project data → Status report", v: ["Weekly project data", "Make", "Gemini", "Stakeholder status report"] },
+          { name: "Repetitive task → AI agent", v: ["Repetitive ops task", "AI Agent", "LLM via API", "Task done automatically"] },
+        ];
+        const nodes = [...document.querySelectorAll("#flow .flow-node")];
+        const links = [...document.querySelectorAll("#flow .flow-link")];
+        const nameEl = document.getElementById("flow-name");
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let f = 0, step = 0, visible = true;
+        new IntersectionObserver((en) => (visible = en[0].isIntersecting)).observe(document.getElementById("flow"));
+        const setFlow = () => {
+          const d = flows[f];
+          nameEl.textContent = d.name;
+          nodes.forEach((n, i) => {
+            const v = n.querySelector(".fn-v");
+            v.classList.add("swap");
+            setTimeout(() => { v.textContent = d.v[i]; v.classList.remove("swap"); }, 200);
+          });
+        };
+        const run = () => {
+          if (visible) {
+            nodes.forEach((n, i) => n.classList.toggle("on", i <= step));
+            links.forEach((l, i) => l.classList.toggle("go", i === step - 1));
+            step++;
+            if (step > nodes.length) {
+              step = 0;
+              f = (f + 1) % flows.length;
+              setTimeout(() => { nodes.forEach((n) => n.classList.remove("on")); setFlow(); }, 900);
+              return setTimeout(run, 1500);
+            }
+          }
+          setTimeout(run, 850);
+        };
+        if (reduce) nodes.forEach((n) => n.classList.add("on"));
+        else run();
+      }
 
       // Remove active on hover end (optional - only show active on hover or scroll)
       navLinks.forEach((link) => {
