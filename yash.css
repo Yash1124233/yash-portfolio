@@ -1082,6 +1082,11 @@ footer {
     grid-template-rows: 1fr;
 }
 
+.case-collapse.instant,
+.case-collapse.instant .case {
+    transition: none;
+}
+
 .case-collapse-inner {
     overflow: hidden;
     min-height: 0;

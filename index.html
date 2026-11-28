@@ -801,14 +801,44 @@
         else run();
       }
 
-      // Case study expand / collapse
+      // Case study expand / collapse (auto-closes when you move away)
       document.querySelectorAll(".case-toggle").forEach((btn) => {
         const panel = document.getElementById(btn.getAttribute("aria-controls"));
-        btn.addEventListener("click", () => {
-          const open = btn.getAttribute("aria-expanded") !== "true";
+        const card = btn.closest(".experience-card");
+        let leaveTimer;
+        const isOpen = () => btn.getAttribute("aria-expanded") === "true";
+        const setOpen = (open) => {
           btn.setAttribute("aria-expanded", open);
           panel.classList.toggle("open", open);
-        });
+        };
+        btn.addEventListener("click", () => setOpen(!isOpen()));
+
+        // Desktop: close smoothly when the pointer leaves the LogicGo card
+        if (matchMedia("(hover: hover)").matches) {
+          card.addEventListener("mouseleave", () => {
+            if (!isOpen()) return;
+            leaveTimer = setTimeout(() => setOpen(false), 500);
+          });
+          card.addEventListener("mouseenter", () => clearTimeout(leaveTimer));
+        }
+
+        // All devices: close when the card scrolls out of view
+        new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting || !isOpen()) return;
+            if (entry.boundingClientRect.top < 0) {
+              // card is above the screen: close instantly and keep the page steady
+              const before = card.offsetHeight;
+              panel.classList.add("instant");
+              setOpen(false);
+              window.scrollBy(0, card.offsetHeight - before);
+              requestAnimationFrame(() => panel.classList.remove("instant"));
+            } else {
+              setOpen(false);
+            }
+          },
+          { threshold: 0 }
+        ).observe(card);
       });
 
       // Remove active on hover end (optional - only show active on hover or scroll)
