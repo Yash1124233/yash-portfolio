@@ -563,7 +563,7 @@
           g.style.width = growW[i] * e + "px";
           g.style.opacity = e;
         });
-        logo.classList.toggle("expanded", e > 0.02);
+        logo.style.setProperty("--e", e.toFixed(4));
         heroName.style.opacity = 1 - e;
         heroName.style.transform = `translateY(${-14 * e}px) scale(${1 - 0.06 * e})`;
         if (current !== target) requestAnimationFrame(updateName);

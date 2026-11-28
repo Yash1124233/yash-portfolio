@@ -99,27 +99,23 @@ nav.scrolled {
 }
 
 .logo {
+    --e: 0; /* 0 = YN badge, 1 = full name wordmark (set by script) */
     height: 44px;
     min-width: 44px;
-    padding: 0 0.85rem;
+    padding: 0 calc(0.85rem * (1 - var(--e)));
     display: inline-flex;
     align-items: center;
     justify-content: center;
     white-space: nowrap;
     overflow: hidden;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     font-weight: 800;
-    letter-spacing: 0.3px;
-    color: #fff;
-    background: var(--ink);
+    letter-spacing: -0.01em;
+    /* white text on navy -> navy text with no box */
+    color: rgb(calc(255 - 240 * var(--e)), calc(255 - 228 * var(--e)), calc(255 - 194 * var(--e)));
+    background: rgba(15, 27, 61, calc(1 - var(--e)));
     border-radius: 12px;
     cursor: pointer;
-    transition: border-radius 0.4s ease, box-shadow 0.4s ease;
-}
-
-.logo.expanded {
-    border-radius: 999px;
-    box-shadow: 0 8px 20px -10px rgba(15, 27, 61, 0.5);
 }
 
 .l-grow {
