@@ -17,7 +17,7 @@
 
     <nav id="navbar">
       <div class="nav-container">
-        <div class="logo">YN</div>
+        <div class="logo" aria-label="Yash Nandasana"><span class="l-init">Y</span><span class="l-grow">ash&nbsp;</span><span class="l-init">N</span><span class="l-grow">andasana</span></div>
         <div class="nav-links">
           <a href="#home">Home</a>
           <a href="#about">About</a>
@@ -34,7 +34,7 @@
       <div class="hero-container">
         <div class="hero-content">
           <div class="badge">⚡ Project Manager • Business Analyst • Customer Success</div>
-          <h1>
+          <h1 id="hero-name">
             Yash<br />
             <span class="gradient-text">Nandasana</span>
           </h1>
@@ -88,7 +88,6 @@
             <div class="photo-glow"></div>
             <div class="photo-frame">
               <img src="yash.jpeg" alt="Yash Nandasana" class="photo-img" />
-              <div class="photo-text">Yash Nandasana</div>
             </div>
           </div>
         </div>
@@ -535,6 +534,51 @@
       const setScrolled = () => navbar.classList.toggle("scrolled", window.scrollY > 20);
       window.addEventListener("scroll", setScrolled);
       setScrolled();
+
+      // Hero name -> header logo (scroll-linked, smooth)
+      const heroName = document.getElementById("hero-name");
+      const logo = document.querySelector(".logo");
+      const grows = logo.querySelectorAll(".l-grow");
+      let growW = [];
+      const measure = () => {
+        grows.forEach((g) => (g.style.width = "auto"));
+        growW = [...grows].map((g) => g.scrollWidth);
+        ticking = false;
+        updateName();
+      };
+      let ticking = false;
+      let current = 0;
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      function updateName() {
+        const navH = navbar.offsetHeight;
+        const r = heroName.getBoundingClientRect();
+        const start = navH + 160;          // begins as the name nears the header
+        const end = navH - r.height * 0.6; // finishes as it slides under it
+        const target = clamp((start - r.top) / (start - end));
+        // ease toward target for extra smoothness
+        current += (target - current) * 0.25;
+        if (Math.abs(target - current) < 0.002) current = target;
+        const e = current * current * (3 - 2 * current); // smoothstep
+        grows.forEach((g, i) => {
+          g.style.width = growW[i] * e + "px";
+          g.style.opacity = e;
+        });
+        logo.classList.toggle("expanded", e > 0.02);
+        heroName.style.opacity = 1 - e;
+        heroName.style.transform = `translateY(${-14 * e}px) scale(${1 - 0.06 * e})`;
+        if (current !== target) requestAnimationFrame(updateName);
+        else ticking = false;
+      }
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateName);
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", measure);
+      document.fonts ? document.fonts.ready.then(measure) : measure();
+      measure();
 
       // Remove active on hover end (optional - only show active on hover or scroll)
       navLinks.forEach((link) => {
