@@ -1013,6 +1013,86 @@ footer {
 }
 
 /* Case study */
+.clients {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px dashed var(--line);
+}
+
+.clients-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+}
+
+.clients-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.client-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.9rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.88rem;
+    color: var(--ink);
+}
+
+a.client-chip {
+    text-decoration: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+a.client-chip:hover {
+    border-color: var(--accent);
+    box-shadow: 0 6px 16px -10px rgba(37, 99, 235, 0.7);
+    transform: translateY(-2px);
+}
+
+.client-chip em {
+    font-style: normal;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.chip-arrow {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.client-chip small {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+    .client-chip {
+        width: 100%;
+        flex-wrap: wrap;
+        border-radius: 14px;
+        padding: 0.65rem 0.9rem;
+        row-gap: 0.3rem;
+    }
+
+    .client-chip em {
+        flex-basis: 100%;
+        order: 3;
+    }
+}
+
 .case-toggle {
     width: 100%;
     margin-top: 1.25rem;
