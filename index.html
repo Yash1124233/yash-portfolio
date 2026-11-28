@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Yash Nandasana | Project Manager | Business Analyst | Customer Success</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="yash.css" />
   </head>
   <body>
@@ -23,7 +26,7 @@
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </div>
-        <div class="mobile-menu">☰</div>
+        <button class="mobile-menu" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </nav>
 
@@ -136,7 +139,7 @@
         </div>
         <div class="skill-category">
           <div class="skill-header">
-            <div class="skill-icon">📊</div>
+            <div class="skill-icon">👥</div>
             <h3>Team Coordination</h3>
           </div>
           <p style="color: #64748b">Cross-functional collaboration across Backend, Frontend, Design, QA, and Business teams.</p>
@@ -214,19 +217,19 @@
         <ul class="exp-list">
           <li>
              Analyzed healthcare and campaign data for disease monitoring and
-              program effectiveness
+              program effectiveness.
           </li>
           <li>
              Created stakeholder-ready dashboards using Power BI for
-              decision-making
+              decision-making.
           </li>
           <li>
             Collaborated with non-technical stakeholders on reporting
-              requirements and KPIs
+              requirements and KPIs.
           </li>
           <li>
              Recognized with paid internship offer for independent ownership and
-              high-impact contributions
+              high-impact contributions.
           </li>
         </ul>
       </div>
@@ -240,11 +243,11 @@
               <span class="exp-badge">Internship</span>
             </div>
           </div>
+          <div class="exp-period">Jan 2025 – Feb 2025</div>
         </div>
-        <div class="exp-period">Jan 2025 – Feb 2025</div>
         <ul class="exp-list">
-          <li> Developed Power BI dashboards for engagement analytics</li>
-          <li> Supported reporting for Saint Louis University program</li>
+          <li> Developed Power BI dashboards for engagement analytics.</li>
+          <li> Supported reporting for Saint Louis University program.</li>
         </ul>
       </div>
     </section>
@@ -372,7 +375,7 @@
 
         <div class="skill-category">
           <div class="skill-header">
-            <div class="skill-icon">📊</div>
+            <div class="skill-icon">👥</div>
             <h3>Team Coordination</h3>
           </div>
           <div class="skill-tags">
@@ -455,8 +458,7 @@
 
     <footer>
       <p>
-        © 2025 Yash Nandasana. All rights reserved. | Project Manager | Business Analyst | Customer Success Professional
-        Analyst
+        © 2026 Yash Nandasana. All rights reserved. | Project Manager | Business Analyst | Customer Success Professional
       </p>
     </footer>
 
@@ -511,6 +513,28 @@
           }
         });
       }
+
+      // Mobile menu toggle
+      const navbar = document.getElementById("navbar");
+      const menuBtn = document.querySelector(".mobile-menu");
+      const navLinksBox = document.querySelector(".nav-links");
+      menuBtn.addEventListener("click", () => {
+        const open = navLinksBox.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open);
+        menuBtn.textContent = open ? "✕" : "☰";
+      });
+      navLinks.forEach((link) =>
+        link.addEventListener("click", () => {
+          navLinksBox.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", false);
+          menuBtn.textContent = "☰";
+        })
+      );
+
+      // Navbar background after scrolling
+      const setScrolled = () => navbar.classList.toggle("scrolled", window.scrollY > 20);
+      window.addEventListener("scroll", setScrolled);
+      setScrolled();
 
       // Remove active on hover end (optional - only show active on hover or scroll)
       navLinks.forEach((link) => {
