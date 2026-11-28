@@ -801,44 +801,64 @@
         else run();
       }
 
-      // Case study expand / collapse (auto-closes when you move away)
+      // Case study expand / collapse (auto-closes when you move away,
+      // without moving what the reader is looking at)
       document.querySelectorAll(".case-toggle").forEach((btn) => {
         const panel = document.getElementById(btn.getAttribute("aria-controls"));
         const card = btn.closest(".experience-card");
         let leaveTimer;
         const isOpen = () => btn.getAttribute("aria-expanded") === "true";
-        const setOpen = (open) => {
-          btn.setAttribute("aria-expanded", open);
-          panel.classList.toggle("open", open);
-        };
-        btn.addEventListener("click", () => setOpen(!isOpen()));
+        const jump = (y) => window.scrollBy({ top: y, behavior: "instant" });
 
-        // Desktop: close smoothly when the pointer leaves the LogicGo card
+        const open = () => {
+          btn.setAttribute("aria-expanded", true);
+          panel.classList.add("open");
+        };
+
+        // Close; if the reader is at/below the end of this card, keep the
+        // content below it fixed on screen while the panel shrinks.
+        const close = () => {
+          if (!isOpen()) return;
+          const vh = window.innerHeight;
+          const r = card.getBoundingClientRect();
+          btn.setAttribute("aria-expanded", false);
+
+          if (r.bottom < 0) {
+            // whole card is above the screen: collapse instantly, no visible change
+            const before = card.offsetHeight;
+            panel.classList.add("instant");
+            panel.classList.remove("open");
+            jump(card.offsetHeight - before);
+            requestAnimationFrame(() => panel.classList.remove("instant"));
+            return;
+          }
+
+          panel.classList.remove("open");
+          if (r.bottom > vh) return; // reader is above the end of the card: nothing below moves into view
+
+          // pin the bottom of the card while it animates closed
+          const pinned = r.bottom;
+          const t0 = performance.now();
+          const follow = () => {
+            const diff = card.getBoundingClientRect().bottom - pinned;
+            if (Math.abs(diff) > 0.5) jump(diff);
+            if (performance.now() - t0 < 650) requestAnimationFrame(follow);
+          };
+          requestAnimationFrame(follow);
+        };
+
+        btn.addEventListener("click", () => (isOpen() ? close() : open()));
+
+        // Desktop: close when the pointer leaves the LogicGo card
         if (matchMedia("(hover: hover)").matches) {
           card.addEventListener("mouseleave", () => {
-            if (!isOpen()) return;
-            leaveTimer = setTimeout(() => setOpen(false), 500);
+            if (isOpen()) leaveTimer = setTimeout(close, 500);
           });
           card.addEventListener("mouseenter", () => clearTimeout(leaveTimer));
         }
 
         // All devices: close when the card scrolls out of view
-        new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting || !isOpen()) return;
-            if (entry.boundingClientRect.top < 0) {
-              // card is above the screen: close instantly and keep the page steady
-              const before = card.offsetHeight;
-              panel.classList.add("instant");
-              setOpen(false);
-              window.scrollBy(0, card.offsetHeight - before);
-              requestAnimationFrame(() => panel.classList.remove("instant"));
-            } else {
-              setOpen(false);
-            }
-          },
-          { threshold: 0 }
-        ).observe(card);
+        new IntersectionObserver(([e]) => { if (!e.isIntersecting) close(); }).observe(card);
       });
 
       // Remove active on hover end (optional - only show active on hover or scroll)
